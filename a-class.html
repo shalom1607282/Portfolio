@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        // function checkGrade() {
+        //     const grade = parseInt(document.getElementById("gradeInput").value);
+        //     let message = " ";
+
+        //     if (isNaN(grade) || grade < 0 || grade > 100) {
+        //         message = "Please enter a valid grade between 0 and 100.";
+        //     } else if (grade >= 90) {
+        //         message = "Excellent! You got an A.";
+        //     } else if (grade >= 80) {
+        //         message = "Very Good! You got a B.";
+        //     } else if (grade >= 70) {
+        //         message = "Good! You got a C.";
+        //     } else if (grade >= 60) {
+        //         message = "Pass! You got a D.";
+        //     } else {
+        //         message = "Fail! You got an F.";
+        //     }
+        //     document.getElementById("gradeOutput").innerHTML = message;
+        //     console.log("gradeOutput");
+        // }
+
+        function getDayMessage() {
+            const day = document.getElementById("dayInput").value.toLowerCase();
+            let message = "";
+
+            switch (day) {
+                case "monday":
+                case "tuesday":
+                case "wednesday":
+                case "thursday":
+                case "friday":
+                    message = "It's a weekday.";
+                    break;
+                    case "saturday":
+                    case "sunday":
+                        message = "Its the weedend!";
+                        break;
+                    default:
+                        message = "That's not a valid day of the week.";
+            }
+            document.getElementById("dayOutput").innerHTML = message;
+        }
+    </script>
+</head>
+<body>
+    <input type="text"  id="gradeInput">
+    <button onclick="checkGrade()">Button</button>
+    <p id="gradeOutput"></p>
+    <button>check</button>
+
+    <!-- <input type="text"  id="dayInput">
+    <button onclick="getDayMessage()">Button</button>
+    <p id="dayOput"></p>
+    <button>check</button> -->
+</body>
+</html>

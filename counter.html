@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        let num;
+
+        num = 0;
+
+        function increase() {
+            num = num + 1;
+            document.getElementById("count").innerHTML = num;
+        }
+
+        function decrease() {
+            num = num - 1;
+            document.getElementById("count").innerHTML = num;
+        }
+
+        function reset() {
+            num = 0;
+            document.getElementById("count").innerHTML = num;
+        }
+    </script>
+
+    <style>
+        body{
+            /* background-color: rgb(69, 94, 94); */
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(to right, rgb(42, 63, 63), rgb(54, 71, 71), rgb(47, 68, 68));
+        }
+
+        .but{
+            padding: 0px 20px 0px 20px;
+            background-color: rgb(84, 114, 114);
+            border-radius: 20px;
+            width: 150px;
+            box-shadow: rgb(52, 71, 71) 0px 5px 40px;
+            border-color:  rgb(84, 114, 114);
+            color: rgb(255, 253, 253);
+        }
+
+        .flex1{
+            display: flex;
+            flex-direction: row;
+
+        }
+
+        .reset{
+            padding: 25px 40px 25px 40px;
+            background-color: rgb(84, 114, 114);
+            box-shadow: rgb(52, 71, 71) 0px 5px 40px;
+            border-radius: 20px;
+            border-color:  rgb(84, 114, 114);
+            font-size: 18px;
+            color: lightgrey;
+            font-family: fantasy;
+            font-weight: 600;
+        }
+
+        #count{
+            font-size: 160px;
+            font-family:Times New Roman;
+        }
+
+        .mast{
+            background-color: rgb(84, 114, 114);
+            width: fit-content;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            justify-content: center;
+            align-items: center;
+            padding-top: 30px;
+            border-radius: 30px;
+            background: linear-gradient(to right, rgb(63, 88, 88), rgb(132, 148, 148), rgb(62, 88, 88));
+        }
+
+        .section{
+            padding: 20px;
+            background-color: rgb(24, 43, 43);
+        }
+
+        #remain{
+            border-top: 3px solid linear-gradient(to right, rgb(51, 77, 77), rgb(132, 148, 148), rgb(44, 66, 66));
+            border-bottom: 3px solid linear-gradient(to right, rgb(51, 77, 77), rgb(132, 148, 148), rgb(44, 66, 66));
+        }
+
+        #good{
+            border-right: 3px solid linear-gradient(to right, rgb(51, 77, 77), rgb(132, 148, 148), rgb(44, 66, 66));
+            border-left: 3px solid linear-gradient(to right, rgb(51, 77, 77), rgb(132, 148, 148), rgb(44, 66, 66));
+            border-top: 3px solid linear-gradient(to right, rgb(51, 77, 77), rgb(132, 148, 148), rgb(44, 66, 66));
+            border-bottom: 3px solid linear-gradient(to right, rgb(51, 77, 77), rgb(132, 148, 148), rgb(44, 66, 66));
+        }
+
+        .flex1 aside{
+            border-bottom-left-radius: 30px;
+        }
+
+        .flex1 article{
+            border-bottom-right-radius: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="mast">
+        <div id="count">0</div>
+        <section class="flex1">
+            <aside class="section" id="good" class="left">
+                <button onclick="decrease()" class="but">
+                    <h1>-</h1>
+                </button>
+            </aside>
+            <div class="section" id="remain">
+                <button class="reset" onclick="reset()">Reset</button>
+            </div>
+            <article class="section" id="good">
+                <button onclick="increase()" class="but">
+                    <h1>+</h1>
+                </button>
+            </article>
+        </section>
+    </div>
+</body>
+</html>

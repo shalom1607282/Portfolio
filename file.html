@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        *{
+            margin: 0;
+        }
+        .whole{
+            background-color: rgb(29, 34, 85);
+            width: fit-content;
+            padding: 20px;
+            width: 300px;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            border: 3px solid rgb(116, 108, 108);
+            box-shadow: rgb(118, 121, 120) 0px 0.5px 10px;
+            margin-top: 15px;
+        }
+
+        .whole div button{
+            background-color: rgb(83, 82, 97);
+            display: inline-block;
+            padding-top: 15px;
+            padding-bottom: 15px;
+            color: rgb(255, 255, 255);
+            border-radius: 50px;
+            padding-right: 25px;
+            padding-left: 25px;
+            font-size: 20px;
+            border-radius: 9px;
+            border: 2px solid rgb(59, 59, 61);
+            /* margin: 2px; */
+        }
+
+        .whole div button:hover{
+            background-color: rgb(163, 159, 159);
+            transition: all 0.2s;
+            cursor: pointer;
+            color: rgb(85, 82, 82);
+            box-shadow: rgb(10, 61, 156) 0px 5px 20px;
+            transform: translateY(-0.5px);
+        }
+
+        .whole div button:active{
+            background-color: rgb(255, 252, 252);
+        }
+
+        #display{
+            background-color: rgb(71, 70, 70);
+            display: inline-block;
+            /* padding: 10px;
+            padding-left: 90px;
+            padding-right: 90px;
+            padding-top: 30px;
+            padding-bottom: 30px; */
+            height: 10vh;
+            border-radius: 3px;
+            border: 2px solid rgb(54, 53, 53);
+        }
+
+        .whole div{
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .main-div{
+            height: 88vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .calculator{
+            margin: 0;
+            text-align: center;
+            background-color: rgb(11, 46, 77);
+            font-family: fantasy;
+            font-weight: 600;
+            color: rgb(225, 235, 235);
+            width: 100%;
+            background: linear-gradient(to right, rgb(14, 29, 51), rgb(46, 72, 88), rgb(13, 38, 56));
+            padding-bottom: 5px;
+            padding-top: 10px;
+        }
+
+        body{
+            background-color: rgb(28, 75, 116);
+            background: linear-gradient(to right, rgb(15, 32, 58), rgb(78, 111, 131), rgb(13, 34, 48));
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        hr{
+            margin: 0;
+        }
+
+        #display{
+            overflow: hidden;
+            font-size: 2rem;
+            text-align: left;
+            color: white;
+            font-family: fantasy;
+        }
+
+        /* .operator-btn{
+            background-color: orangered;
+        } */
+    </style>
+
+    <script>
+
+        function appendToDisplay(value) {
+            document.getElementById("display").value += value;
+        }
+
+        function clearDisplay() {
+            document.getElementById("display").value = "";
+        }
+
+        function calculate() {
+            document.getElementById("display").value = eval(display.value);
+        }
+
+        // function append() {
+        //     document.getElementById("display").innerHTML = 7;
+        // }
+
+        function calculate() {
+            try{
+                document.getElementById('display').value = eval(document.getElementById('display').value);
+            } catch{
+                document.getElementById('display').value = 'Error';
+            }
+        }
+    </script>
+
+</head>
+<body>
+
+    <h1 class="calculator">CALCULATOR</h1>
+    <hr>
+    <div class="main-div">
+        <div class="improve">
+            <section class="whole">
+                <input id="display" disabled>
+                <div class="but-all">
+                    <button onclick="clearDisplay()" class="operator-btn">C</button>
+                    <button onclick="appendToDisplay('7')" >7</button>
+                    <button onclick="appendToDisplay('8')" >8</button>
+                    <button onclick="appendToDisplay('9')" >9</button>
+                    <button onclick="appendToDisplay('+')" class="operator-btn">+</button>
+                    <button onclick="appendToDisplay('4')" >4</button>
+                    <button onclick="appendToDisplay('5')" >5</button>
+                    <button onclick="appendToDisplay('6')" >6</button>
+                    <button onclick="appendToDisplay('-')" class="operator-btn">-</button>
+                    <button onclick="appendToDisplay('1')" >1</button>
+                    <button onclick="appendToDisplay('2')" >2</button>
+                    <button onclick="appendToDisplay('3')" >3</button>
+                    <button onclick="appendToDisplay('*')" class="operator-btn">*</button>
+                    <button onclick="appendToDisplay('0')" >0</button>
+                    <button onclick="appendToDisplay('.')" >.</button>
+                    <button onclick="calculate()" class="operator-btn">=</button>
+                    <button onclick="appendToDisplay('/')" class="operator-btn">/</button>
+                </div>
+            </section>
+        </div>
+    </div>
+</body>
+</html>

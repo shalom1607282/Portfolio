@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .main-div{
+            display: flex;
+            flex-direction: row;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .main-div button{
+            padding: 10px;
+            padding-left: 16px;
+            padding-right: 16px;
+        }
+
+        .main-div div input{
+            padding: 10px;
+            font-size: 16.6px;
+            font-family: fantasy;
+        }
+
+        .js{
+            background-color: rgb(62, 87, 109);
+        }
+
+        #space{
+            background-color: rgb(194, 222, 247);
+            height: 20vh;
+            margin-top: 20px;
+        }
+
+        section{
+            display: flex;
+            flex-direction: column;
+            width:max-content;
+        }
+
+        .stup{
+            background-color: red;
+        }
+    </style>
+
+    <script>
+
+        function getValue() {
+            document.getElementById("input").value;
+        }
+
+        function putMain() { 
+            getValue();
+            input = document.getElementById("input").value;
+            document.getElementById("rec").innerHTML = input;
+        }
+
+        function Display() {
+            content =
+            `
+                <div id="rec">
+                    ${getValue()};
+                </div>
+                <button class="stup">
+                    Done
+                </button>
+                <button>
+                    Delete
+                </button>
+            `;
+            
+            document.getElementById("space").innerHTML = content;
+            console.log(content);
+            // document.getElementById("input").value;
+
+            // putMain();
+        }
+    </script>
+</head>
+<body>
+    <section>
+        <div>    
+            <h1>Todo List</h1>
+        </div>
+        <div class="main-div">
+            <div>
+                <input type="text" placeholder="Add a new task...">
+            </div>
+            <div>
+                <input type="date" id="input">
+            </div>
+            <button>
+                Show todo
+            </button>
+            <button>
+                Done
+            </button>
+            <button>
+                Delete
+            </button>
+            <button onclick="Display()">
+                Add
+            </button>
+        </div>
+
+        <div>
+            <div id="main">
+
+            </div>
+
+            <div id="space">
+
+            </div>
+        </div>
+    </section>
+</body>
+</html>
